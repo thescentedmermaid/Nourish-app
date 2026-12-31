@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f3eb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Nourish">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>NOURISH — Your Wellness Companion</title>
+<style>
+:root{--cream:#f6f3eb;--paper:#fffefa;--ink:#303a32;--sage:#758a75;--sage2:#e5ebe1;--gold:#b69a68;--rose:#b9827d;--muted:#85877f;--line:#e9e5da;--shadow:0 10px 30px #3944360d}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+header{padding:22px 20px 12px;display:flex;align-items:center;justify-content:space-between}.brand{font:600 13px Georgia,serif;letter-spacing:4px;color:var(--sage)}.date{font-size:10px;letter-spacing:1.5px;color:var(--muted);margin-top:6px}.avatar{width:38px;height:38px;border-radius:50%;background:#e7e4d9;display:grid;place-items:center;color:var(--gold)}
+main{max-width:680px;margin:auto;padding:8px 16px 20px}.screen{display:none}.screen.active{display:block}.hello{font:30px Georgia,serif;font-weight:400;margin:8px 0 4px}.sub{font-size:12px;color:var(--muted);line-height:1.5}.eyebrow{font-size:9px;letter-spacing:1.7px;font-weight:700;color:var(--muted)}
+.card{background:var(--paper);border:1px solid #eeeade;border-radius:20px;padding:17px;margin:14px 0;box-shadow:var(--shadow)}.section-head{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 10px}.section-head h2{font:22px Georgia,serif;font-weight:400;margin:0}.link{border:0;background:none;color:var(--sage);font-size:10px;font-weight:700;letter-spacing:1px}
+.energy{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}.big-number{font:36px Georgia,serif;margin:7px 0 2px}.muted{color:var(--muted);font-size:11px}.ring{width:86px;height:86px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--sage) var(--p,0%),#e9ede6 0);position:relative}.ring:before{content:"";position:absolute;inset:7px;background:var(--paper);border-radius:50%}.ring span{position:relative;font:19px Georgia,serif}
+.progress{height:6px;background:#edf0e9;border-radius:8px;overflow:hidden;margin:9px 0}.progress i{display:block;height:100%;background:var(--sage);border-radius:8px;width:0%}
+.macros{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.macro{padding:12px;background:#faf9f4;border-radius:14px}.macro b{font:23px Georgia,serif;display:block;margin:5px 0}.macro small{font-size:9px;color:var(--muted)}
+.water-drops{display:flex;justify-content:space-between;margin:15px 0 8px}.drop{border:0;background:none;color:#d9e1d7;font-size:20px;padding:2px}.drop.on{color:var(--sage)}
+.btn{border:0;border-radius:999px;padding:13px 17px;background:var(--sage);color:white;font-size:10px;font-weight:700;letter-spacing:1px}.btn.secondary{background:var(--sage2);color:var(--ink)}.btn.gold{background:#eee5d4;color:#816a42}.btn.full{width:100%}
+.meal{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--line)}.meal:last-child{border:0}.meal-icon{width:40px;height:40px;border-radius:13px;background:var(--sage2);display:grid;place-items:center}.meal-info{flex:1}.meal-info b{font-size:13px;font-weight:600}.meal-info small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.kcal{font-size:12px;font-weight:600}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}.quick button{padding:16px 12px;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:17px;color:var(--ink)}.quick strong{display:block;font:17px Georgia,serif;margin:8px 0 3px}.quick span{font-size:10px;color:var(--muted)}
+nav{position:fixed;bottom:0;left:0;right:0;padding:9px 9px calc(9px + env(safe-area-inset-bottom));background:#fffefaed;backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;justify-content:space-around;z-index:5}.navbtn{border:0;background:none;color:#999b91;font-size:9px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:55px}.navbtn .ico{font-size:19px}.navbtn.active{color:var(--sage);font-weight:700}
+input,select,textarea{width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;background:#fffefa;color:var(--ink);font:14px inherit;margin:5px 0 11px}label{font-size:10px;letter-spacing:.8px;color:var(--muted);font-weight:700}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.reward-top{background:linear-gradient(135deg,#e8e8dc,#f1e8d8);border-radius:20px;padding:20px;margin:14px 0}.points{font:39px Georgia,serif;color:#806b48}.level{display:inline-block;background:#fff9;padding:7px 11px;border-radius:20px;font-size:10px;color:#6e755f}.reward-item{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.reward-item:last-child{border:0}.reward-emoji{font-size:25px;width:40px;text-align:center}.reward-copy{flex:1}.reward-copy b{font-size:13px}.reward-copy small{display:block;font-size:10px;color:var(--muted);margin-top:4px}.cost{font-size:11px;font-weight:700;color:#8d754d}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.badge-card{background:#faf9f4;border-radius:15px;padding:13px 7px;text-align:center;min-height:104px}.badge-card .em{font-size:24px;display:block;margin-bottom:7px}.badge-card b{font-size:10px;display:block}.badge-card small{font-size:9px;color:var(--muted)}.badge-card.locked{opacity:.4;filter:grayscale(1)}
+.note{font-size:10px;line-height:1.5;color:var(--muted);margin:12px 2px}.empty{text-align:center;padding:24px;color:var(--muted);font-size:12px}
+.modal{position:fixed;inset:0;background:#20282077;z-index:10;display:none;align-items:flex-end}.modal.show{display:flex}.sheet{background:var(--cream);border-radius:24px 24px 0 0;padding:22px 18px calc(25px + env(safe-area-inset-bottom));width:100%;max-height:90vh;overflow:auto}.sheet h2{font:25px Georgia,serif;font-weight:400;margin:0 0 15px}.close{float:right;border:0;background:none;font-size:22px;color:var(--muted)}
+@media(min-width:600px){main{padding-left:25px;padding-right:25px}.card{padding:22px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">N O U R I S H</div><div class="date" id="todayDate"></div></div><div class="avatar">✧</div></header>
+<main>
+<section class="screen active" id="today">
+  <div class="eyebrow">A GENTLER KIND OF WELLNESS</div><h1 class="hello">A little more balance.</h1><div class="sub">Nourish yourself, one choice at a time.</div>
+  <div class="card energy"><div><div class="eyebrow">TODAY'S ENERGY</div><div class="big-number"><span id="calories">0</span> <span class="muted">/ <span id="calGoal">1800</span> kcal</span></div><div class="progress"><i id="calBar"></i></div><div class="muted" id="remaining">1800 kcal remaining</div></div><div class="ring" id="calRing"><span id="calPercent">0%</span></div></div>
+  <div class="section-head"><h2>Your daily balance</h2><span class="eyebrow">MACROS</span></div>
+  <div class="macros">
+    <div class="macro"><small>PROTEIN</small><b id="protein">0g</b><small>/ <span id="proteinGoal">110</span>g</small><div class="progress"><i id="proteinBar"></i></div></div>
+    <div class="macro"><small>CARBS</small><b id="carbs">0g</b><small>/ 200g</small><div class="progress"><i id="carbsBar"></i></div></div>
+    <div class="macro"><small>FAT</small><b id="fat">0g</b><small>/ 65g</small><div class="progress"><i id="fatBar"></i></div></div>
+  </div>
+  <div class="card"><div class="section-head" style="margin:0"><h2>Hydration</h2><span class="eyebrow" id="waterLabel">0 OF 8 GLASSES</span></div><div class="water-drops" id="waterDrops"></div><div class="muted">Small sips add up.</div></div>
+  <div class="section-head"><h2>Today's meals</h2><button class="link" onclick="openFood()">+ ADD FOOD</button></div>
+  <div class="card" id="todayMeals"><div class="empty">Your food story starts here.<br>Log a meal or snack to begin.</div></div>
+  <div class="section-head"><h2>Little wins</h2><button class="link" onclick="showTab('rewards')">VIEW REWARDS</button></div>
+  <div class="card energy"><div><div class="eyebrow">YOUR WELLNESS POINTS</div><div class="big-number"><span id="miniPoints">0</span> <span class="muted">pts</span></div><div class="muted">Every caring choice counts.</div></div><div style="font-size:34px">✨</div></div>
+  <p class="note">Nutrition values are estimates, not medical advice. Targets are editable placeholders; adjust them to your needs.</p>
+</section>
+
+<section class="screen" id="diary">
+  <div class="eyebrow">YOUR FOOD JOURNAL</div><h1 class="hello">The daily diary.</h1><div class="sub">A record without judgement.</div>
+  <div class="card"><div class="section-head" style="margin:0"><h2>Food & nourishment</h2><button class="link" onclick="openFood()">+ ADD</button></div><div id="diaryMeals"><div class="empty">No meals logged yet.</div></div></div>
+  <div class="card"><div class="eyebrow">DAILY TOTALS</div><div class="macros" style="margin-top:12px"><div class="macro"><small>ENERGY</small><b id="dCal">0</b><small>kcal</small></div><div class="macro"><small>PROTEIN</small><b id="dPro">0g</b><small>grams</small></div><div class="macro"><small>CARBS</small><b id="dCarb">0g</b><small>grams</small></div></div></div>
+</section>
+
+<section class="screen" id="rewards">
+  <div class="eyebrow">NOURISH REWARDS CLUB</div><h1 class="hello">Celebrate your little wins.</h1><div class="sub">Earn points for caring for yourself. No streak pressure, no points taken away.</div>
+  <div class="reward-top"><div class="eyebrow">YOUR WELLNESS WALLET</div><div class="points"><span id="points">0</span> pts</div><span class="level" id="level">LEVEL 1 · SEEDLING</span><div class="progress" style="background:#fff9;margin-top:15px"><i id="levelBar" style="background:#a58c5f"></i></div><div class="muted" id="nextLevel" style="color:#777767">100 points to your next level</div></div>
+  <div class="section-head"><h2>Ways to earn</h2><span class="eyebrow">DAILY WINS</span></div>
+  <div class="card" id="earnList"></div>
+  <div class="section-head"><h2>Your achievements</h2><span class="eyebrow">COLLECT THEM ALL</span></div>
+  <div class="card"><div class="badges" id="badges"></div></div>
+  <div class="section-head"><h2>The little rewards shop</h2><span class="eyebrow">REDEEM POINTS</span></div>
+  <div class="card" id="shop"></div>
+  <p class="note">Points are a playful motivation tool, not a measure of health or worth. Reward prices and reward ideas can be personalized.</p>
+</section>
+
+<section class="screen" id="progress">
+  <div class="eyebrow">YOUR JOURNEY</div><h1 class="hello">Progress, not perfection.</h1><div class="sub">Notice your patterns and celebrate consistency.</div>
+  <div class="card"><div class="section-head" style="margin:0"><h2>Weekly snapshot</h2></div><div class="macros" style="margin-top:14px"><div class="macro"><small>MEALS LOGGED</small><b id="weekMeals">0</b><small>this week</small></div><div class="macro"><small>POINTS EARNED</small><b id="weekPoints">0</b><small>this week</small></div><div class="macro"><small>WATER GLASSES</small><b id="weekWater">0</b><small>today</small></div></div></div>
+  <div class="card"><h2 style="font:22px Georgia,serif;font-weight:400;margin-top:0">Your measurements</h2><label>WEIGHT (LB)</label><input id="weight" type="number" inputmode="decimal" placeholder="Optional"><label>WAIST (IN)</label><input id="waist" type="number" inputmode="decimal" placeholder="Optional"><button class="btn full" onclick="saveMeasures()">SAVE MEASUREMENTS</button></div>
+  <div class="card"><h2 style="font:22px Georgia,serif;font-weight:400;margin-top:0">Personal targets</h2><div class="formgrid"><div><label>CALORIES</label><input id="goalCal" type="number" value="1800"></div><div><label>PROTEIN (G)</label><input id="goalPro" type="number" value="110"></div></div><button class="btn secondary full" onclick="saveGoals()">UPDATE TARGETS</button></div>
+  <p class="note">Weight and measurements are optional. You can use this app without tracking either.</p>
+</section>
+
+<section class="screen" id="you">
+  <div class="eyebrow">YOUR PERSONAL SPACE</div><h1 class="hello">Made for you.</h1><div class="sub">A softer approach to feeling good.</div>
+  <div class="card"><h2 style="font:23px Georgia,serif;font-weight:400;margin-top:0">Your Nourish settings</h2><label>YOUR NAME (OPTIONAL)</label><input id="userName" placeholder="What should we call you?"><button class="btn full" onclick="saveName()">SAVE</button></div>
+  <div class="card"><h2 style="font:22px Georgia,serif;font-weight:400;margin-top:0">Your data</h2><button class="btn secondary full" onclick="exportData()">EXPORT MY DATA</button><button class="btn secondary full" style="margin-top:9px" onclick="resetData()">RESET ALL APP DATA</button></div>
+  <p class="note">Your entries are stored on this device in this browser. They are not synced to an account or cloud in this starter version. Export a backup if you want to keep a copy.</p>
+</section>
+</main>
+<nav>
+<button class="navbtn active" data-tab="today" onclick="showTab('today')"><span class="ico">⌂</span>Today</button>
+<button class="navbtn" data-tab="diary" onclick="showTab('diary')"><span class="ico">▤</span>Diary</button>
+<button class="navbtn" data-tab="rewards" onclick="showTab('rewards')"><span class="ico">✧</span>Rewards</button>
+<button class="navbtn" data-tab="progress" onclick="showTab('progress')"><span class="ico">↗</span>Progress</button>
+<button class="navbtn" data-tab="you" onclick="showTab('you')"><span class="ico">♡</span>You</button>
+</nav>
+
+<div class="modal" id="foodModal" onclick="if(event.target===this)closeFood()"><div class="sheet"><button class="close" onclick="closeFood()">×</button><h2>What did you enjoy?</h2>
+<label>MEAL OR FOOD</label><input id="foodName" placeholder="e.g. Greek yogurt with berries">
+<label>MEAL TYPE</label><select id="foodType"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option></select>
+<label>ADD A PHOTO (OPTIONAL)</label><input id="foodPhoto" type="file" accept="image/*" capture="environment">
+<div class="formgrid"><div><label>CALORIES</label><input id="foodCal" type="number" inputmode="numeric" placeholder="kcal"></div><div><label>PROTEIN (G)</label><input id="foodPro" type="number" inputmode="decimal" placeholder="grams"></div><div><label>CARBS (G)</label><input id="foodCarb" type="number" inputmode="decimal" placeholder="grams"></div><div><label>FAT (G)</label><input id="foodFat" type="number" inputmode="decimal" placeholder="grams"></div></div>
+<div class="sub" style="margin:0 0 13px">Photo recognition is not connected yet, so nutrition numbers need to be entered or checked manually.</div>
+<button class="btn full" onclick="addFood()">SAVE TO MY DIARY</button></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const todayKey=()=>new Date().toLocaleDateString('en-CA');
+const defaults={entries:[],water:{},points:0,ledger:{},earned:{},redeemed:[],weight:'',waist:'',calGoal:1800,proGoal:110,name:''};
+let data={...defaults,...JSON.parse(localStorage.getItem('nourish-data')||'{}')};
+const day=()=>todayKey();
+const todays=()=>data.entries.filter(e=>e.day===day());
+const sum=(key)=>todays().reduce((a,e)=>a+(Number(e[key])||0),0);
+const water=()=>data.water[day()]||0;
+function persist(){localStorage.setItem('nourish-data',JSON.stringify(data));render()}
+function award(key,pts){if(data.earned[key])return;data.earned[key]=true;data.points+=pts;data.ledger[day()]=(data.ledger[day()]||0)+pts}
+function showTab(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo(0,0);render()}
+function openFood(){ $('foodModal').classList.add('show') }
+function closeFood(){ $('foodModal').classList.remove('show') }
+function addFood(){
+ const name=$('foodName').value.trim();if(!name){alert('Add a food or meal name first.');return}
+ const entry={id:Date.now(),name,meal:$('foodType').value,cal:Number($('foodCal').value)||0,pro:Number($('foodPro').value)||0,carb:Number($('foodCarb').value)||0,fat:Number($('foodFat').value)||0,day:day(),time:new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})};
+ data.entries.push(entry);award('meal:'+day()+':'+entry.id,5);
+ const veg=/vegetable|broccoli|spinach|salad|carrot|pepper|tomato|cucumber|berries|berry|apple|banana|orange|fruit|avocado/i.test(name);
+ if(veg)award('produce:'+day(),5);
+ $('foodName').value='';['foodCal','foodPro','foodCarb','foodFat'].forEach(id=>$(id).value='');$('foodPhoto').value='';
+ closeFood();persist();
+}
+function addWater(){const n=water();if(n<30){data.water[day()]=n+1;if(n+1>=8)award('water:'+day(),10);persist()}}
+function removeWater(){data.water[day()]=Math.max(0,water()-1);persist()}
+function deleteFood(id){data.entries=data.entries.filter(e=>e.id!==id);persist()}
+function saveMeasures(){data.weight=$('weight').value;data.waist=$('waist').value;persist();alert('Measurements saved on this device.')}
+function saveGoals(){data.calGoal=Math.max(1,Number($('goalCal').value)||1800);data.proGoal=Math.max(1,Number($('goalPro').value)||110);persist();alert('Your targets have been updated.')}
+function saveName(){data.name=$('userName').value;persist();alert('Saved.')}
+function exportData(){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='nourish-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function resetData(){if(confirm('This permanently clears your Nourish data on this device. Export a backup first if you want one. Continue?')){data={...defaults,entries:[],water:{},ledger:{},earned:{},redeemed:[]};persist()}}
+const rewards=[['☕','Coffee date','A favorite coffee or tea',100],['🛁','Slow evening','A long bath, book or quiet hour',150],['🧴','Little luxury','A beauty or self-care treat',250],['🌷','Fresh flowers','A bouquet just because',350],['🛍️','Something lovely','Put points toward a small purchase',500]];
+const badges=[['🌱','First Steps','Log your first meal',()=>data.entries.length>=1],['💧','Hydration Queen','Reach 8 glasses in a day',()=>Object.values(data.water).some(v=>v>=8)],['🥑','Balanced Plate','Log 3 food entries',()=>data.entries.length>=3],['🌸','Consistency Club','Log meals on 7 different days',()=>new Set(data.entries.map(e=>e.day)).size>=7],['✨','Little Wins','Earn 100 points',()=>data.points>=100],['👑','Nourish Royalty','Earn 1,000 points',()=>data.points>=1000]];
+const earnItems=[['Log a meal','5 pts','meal'],['Meet your water goal','10 pts','water'],['Add fruit or vegetables','5 pts','produce'],['Complete a daily check-in','10 pts','checkin'],['Weekly reflection','25 pts','reflection'],['Try a new nourishing recipe','15 pts','recipe']];
+function earn(type,pts){let key=type+':'+day();if(data.earned[key]){alert('You already earned this one today. Come back tomorrow!');return}award(key,pts);persist();alert('Lovely! +'+pts+' points added.')}
+function redeem(i){const r=rewards[i];if(data.points<r[3]){alert('You need '+(r[3]-data.points)+' more points for this reward.');return}if(confirm('Redeem '+r[3]+' points for "'+r[1]+'"?')){data.points-=r[3];data.redeemed.push({name:r[1],date:day(),cost:r[3]});persist();alert('Reward redeemed! Enjoy your little treat. 💗')}}
+function render(){
+ $('todayDate').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}).toUpperCase();
+ $('calGoal').textContent=data.calGoal;$('proteinGoal').textContent=data.proGoal;
+ const c=sum('cal'),p=sum('pro'),cb=sum('carb'),f=sum('fat'),cp=Math.min(100,c/data.calGoal*100);
+ $('calories').textContent=c;$('protein').textContent=p+'g';$('carbs').textContent=cb+'g';$('fat').textContent=f+'g';
+ $('calBar').style.width=cp+'%';$('calPercent').textContent=Math.round(cp)+'%';$('calRing').style.setProperty('--p',cp+'%');$('remaining').textContent=Math.max(0,data.calGoal-c)+' kcal remaining';
+ $('proteinBar').style.width=Math.min(100,p/data.proGoal*100)+'%';$('carbsBar').style.width=Math.min(100,cb/200*100)+'%';$('fatBar').style.width=Math.min(100,f/65*100)+'%';
+ $('waterLabel').textContent=water()+' OF 8 GLASSES';$('waterDrops').innerHTML=Array.from({length:8},(_,i)=>`<button class="drop ${i<water()?'on':''}" onclick="${i<water()?'removeWater()':'addWater()'}">♥</button>`).join('');
+ const rows=todays().slice().reverse().map(e=>`<div class="meal"><div class="meal-icon">✧</div><div class="meal-info"><b>${esc(e.name)}</b><small>${esc(e.meal)} · ${e.pro}g protein · ${e.time}</small></div><span class="kcal">${e.cal} kcal</span><button class="link" onclick="deleteFood(${e.id})">×</button></div>`).join('');
+ $('todayMeals').innerHTML=rows||'<div class="empty">Your food story starts here.<br>Log a meal or snack to begin.</div>';$('diaryMeals').innerHTML=rows||'<div class="empty">No meals logged yet.</div>';
+ $('dCal').textContent=c;$('dPro').textContent=p+'g';$('dCarb').textContent=cb+'g';
+ $('points').textContent=data.points;$('miniPoints').textContent=data.points;
+ const levels=[['SEEDLING',0],['BLOOM',100],['RADIANT',300],['FLOURISH',600],['NOURISH ROYALTY',1000]];
+ let li=0;for(let i=0;i<levels.length;i++)if(data.points>=levels[i][1])li=i;
+ const next=levels[Math.min(li+1,levels.length-1)];$('level').textContent='LEVEL '+(li+1)+' · '+levels[li][0];
+ const base=levels[li][1],end=next[1];$('levelBar').style.width=(li===levels.length-1?100:Math.min(100,(data.points-base)/(end-base)*100))+'%';
+ $('nextLevel').textContent=li===levels.length-1?'You have reached the highest level. Beautifully done.':(end-data.points)+' points to '+next[0].toLowerCase();
+ $('earnList').innerHTML=earnItems.map(([n,v,t])=>`<div class="reward-item"><div class="reward-emoji">✧</div><div class="reward-copy"><b>${n}</b><small>${t==='meal'?'Once per meal':t==='water'?'When you reach 8 glasses':'Once per day'}</small></div><button class="btn secondary" style="padding:9px 12px" onclick="earn('${t}',${Number(v)} )">+ ${v}</button></div>`).join('');
+ $('badges').innerHTML=badges.map(([em,n,d,fn])=>`<div class="badge-card ${fn()?'':'locked'}"><span class="em">${em}</span><b>${n}</b><small>${fn()?'Unlocked':d}</small></div>`).join('');
+ $('shop').innerHTML=rewards.map(([em,n,d,cost],i)=>`<div class="reward-item"><div class="reward-emoji">${em}</div><div class="reward-copy"><b>${n}</b><small>${d}</small></div><span class="cost">${cost} pts</span><button class="btn gold" style="padding:9px 11px;margin-left:7px" onclick="redeem(${i})">REDEEM</button></div>`).join('')+(data.redeemed.length?'<div class="eyebrow" style="margin-top:16px">REDEEMED</div>'+data.redeemed.slice().reverse().map(r=>`<div class="muted" style="padding:6px 0">✓ ${esc(r.name)} · ${r.cost} pts</div>`).join(''):'');
+ $('weekMeals').textContent=data.entries.filter(e=>new Date(e.day+'T12:00:00')>=new Date(Date.now()-6*86400000)).length;
+ $('weekPoints').textContent=Object.entries(data.ledger).filter(([d])=>new Date(d+'T12:00:00')>=new Date(Date.now()-6*86400000)).reduce((a,[,v])=>a+v,0);
+ $('weekWater').textContent=water();$('weight').value=data.weight||'';$('waist').value=data.waist||'';$('goalCal').value=data.calGoal;$('goalPro').value=data.proGoal;$('userName').value=data.name||'';
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+render();
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
